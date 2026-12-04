@@ -81,4 +81,4 @@ Mozilla Public License 2.0 ([`MPL-2.0`](LICENSE)).
 
 ## About
 
-Built by [Veeti Hietasalo](https://github.com/veetihietasalo) at [Mad Tech Oy](https://mad3d.ai) (Espoo, Finland) — also building [Mad Maps](https://mad3d.ai) (AI-assisted buildings, plots, zoning, and permits map over Finnish open data) and [MadMDL](https://github.com/veetihietasalo#madmdl-a-local-coding-model) (local 27B coding agent running at 82.3 tok/s on a 12 GB GPU).
+Built by [Veeti Hietasalo](https://github.com/veetihietasalo) at [Mad Tech Oy](https://mad3d.ai) (Espoo, Finland) — also building [Mad 3D / Mad Maps](https://mad3d.ai) (built-environment data & a physical AI training environment) and [MadMDL](https://github.com/veetihietasalo#madmdl-a-local-coding-model) (local 27B coding agent running at 82.3 tok/s on a 12 GB GPU).
