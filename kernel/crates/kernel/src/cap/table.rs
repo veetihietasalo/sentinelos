@@ -427,6 +427,7 @@ impl<const T: usize, const S: usize, C: Authority> CapSpace<T, S, C> {
             return 0;
         }
         let mut n = 0;
+        #[allow(clippy::needless_range_loop)] // constant-range scan for CBMC/Kani
         for s in 0..S {
             let slot = self.tables[table][s];
             if slot.entry.is_none() && !slot.retired {
@@ -470,6 +471,7 @@ impl<const T: usize, const S: usize, C: Authority> CapSpace<T, S, C> {
             return 0;
         }
         let mut n = 0;
+        #[allow(clippy::needless_range_loop)] // constant-range scan for CBMC/Kani
         for s in 0..S {
             if self.tables[table][s].entry.is_some_and(|e| pred(&e)) {
                 n += 1;
@@ -482,6 +484,7 @@ impl<const T: usize, const S: usize, C: Authority> CapSpace<T, S, C> {
         if table >= T {
             return None;
         }
+        #[allow(clippy::needless_range_loop)] // constant-range scan for CBMC/Kani
         for s in 0..S {
             let slot = self.tables[table][s];
             if slot.entry.is_none() && !slot.retired {

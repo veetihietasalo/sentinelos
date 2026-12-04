@@ -351,7 +351,7 @@ impl WindowManager {
         let total_gap = gap * (n.saturating_sub(1));
         let col_w = area.w.saturating_sub(total_gap) / n;
         // Tile in stable storage order so each window owns a fixed column.
-        for slot in 0..n {
+        for (slot, win) in self.windows.iter_mut().enumerate() {
             let x = area.x + slot * (col_w + gap);
             // The last column takes any rounding remainder so tiles meet the edge.
             let this_w = if slot + 1 == n {
@@ -359,10 +359,10 @@ impl WindowManager {
             } else {
                 col_w
             };
-            self.windows[slot].bounds = Rect::new(x, area.y, this_w, area.h);
-            self.windows[slot].needs_redraw = true;
+            win.bounds = Rect::new(x, area.y, this_w, area.h);
+            win.needs_redraw = true;
             // Bounds changed → the compositor must erase before repainting.
-            self.windows[slot].needs_clear = true;
+            win.needs_clear = true;
         }
     }
 

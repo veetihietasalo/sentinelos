@@ -2,7 +2,7 @@
 
 One page for a fresh session (or a fresh container) to pick the kernel work back
 up without re-deriving state from git. Update it at the end of any session that
-changes direction; keep it short. Last updated **2026-11-06** (SentinelFS FS-1b #44 and FS-1c #42 merged 2026-10-25, team memory #45; no PRs open; #44's hal sign-off not on record).
+changes direction; keep it short. Last updated **2026-12-04** (SentinelFS FS-1b #44 and FS-1c #42 merged 2026-10-25, team memory #45; #44's hal sign-off recorded 2026-12-04; MPL-2.0 license added).
 
 ## Landed (main)
 
@@ -86,7 +86,7 @@ changes direction; keep it short. Last updated **2026-11-06** (SentinelFS FS-1b 
   op asserted (worst 9). `sfs::scrub` hashes every reachable block and checks structure and
   allocation; damage → read-only, objects named. `hal::ata` flush split (row A2,
   invariant 16) and time-bounded ATA waits (TSC deadline on `hal::cpu::rdtsc`, row C16 shared with the IOAPIC wait, SRST
-  channel reset after a timeout — the FS-1c CI flake); the staff review asked for Veeti's hal sign-off on 4 `ata.rs` items (SRST reset, flush split, 5 GHz TSC budgets, C16 same-core wait) and none is on record yet. Host: crash-point property test (2 744 crash points,
+  channel reset after a timeout — the FS-1c CI flake); Veeti signed off on all 4 `ata.rs` hal items on 2026-12-04 (SRST reset, flush split, PIT-calibrated TSC budgets landed 2026-11-06, C16 same-core wait). Host: crash-point property test (2 744 crash points,
   ddmin shrinker), replay/order determinism, counting-allocator heap cap (`test-alloc`
   crate, 435 636 B on 16 MiB and 1 GiB), threaded race model (found and fixed a stale-miss
   bug: misses carry a commit epoch). `make test` adds a QEMU torn-commit stage (test-control
