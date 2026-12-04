@@ -553,6 +553,7 @@ impl RefSet {
     pub fn contains(&self, r: &BlobRef) -> bool {
         let n = usize::from(self.len);
         let mut found = false;
+        #[allow(clippy::needless_range_loop)] // constant-range scan for CBMC/Kani
         for i in 0..MAX_REFS {
             if i < n && self.refs[i] == *r {
                 found = true;
@@ -565,6 +566,7 @@ impl RefSet {
     pub fn is_subset_of(&self, other: &RefSet) -> bool {
         let n = usize::from(self.len);
         let mut all = true;
+        #[allow(clippy::needless_range_loop)] // constant-range scan for CBMC/Kani
         for i in 0..MAX_REFS {
             if i < n && !other.contains(&self.refs[i]) {
                 all = false;
@@ -579,6 +581,7 @@ impl RefSet {
         let n = usize::from(self.len);
         let mut out = [BlobRef::ZERO; MAX_REFS];
         let mut k = 0;
+        #[allow(clippy::needless_range_loop)] // constant-range scan for CBMC/Kani
         for i in 0..MAX_REFS {
             if i < n && keep(&self.refs[i]) {
                 if let Some(slot) = out.get_mut(k) {
@@ -597,6 +600,7 @@ impl RefSet {
     pub fn all_in(&self, d: BlobDomain) -> bool {
         let n = usize::from(self.len);
         let mut all = true;
+        #[allow(clippy::needless_range_loop)] // constant-range scan for CBMC/Kani
         for i in 0..MAX_REFS {
             if i < n && self.refs[i].wire != d.to_wire() {
                 all = false;

@@ -1,12 +1,12 @@
 # SentinelOS
 
-A from-scratch x86-64 operating system kernel in Rust, built so that all `unsafe` code sits in one small crate.
+A from-scratch x86-64 operating system kernel in stable Rust, built so that all `unsafe` code is isolated to `hal` and `boot`.
 
-The bet is security as architecture, not an add-on. The `kernel` and `ui` crates are `#![forbid(unsafe_code)]`, so a memory-safety bug there is a compile error. Every `unsafe` operation lives in `hal` and `boot`, each with a `// SAFETY:` argument and an evidence row in [`kernel/docs/hal-tcb.md`](kernel/docs/hal-tcb.md) (1,224 lines). The kernel builds on stable Rust.
+The bet is security as architecture, not an add-on. The `kernel` and `ui` crates (~47.6k lines, tests included) are `#![forbid(unsafe_code)]`, so any memory-safety bug must originate in or cross the audited `hal`/`boot` TCB (~10.5k lines, tests included). Every `unsafe` operation lives in `hal` or `boot`, each with a `// SAFETY:` argument and an evidence row in [`kernel/docs/hal-tcb.md`](kernel/docs/hal-tcb.md). The kernel builds on stable Rust.
 
 Status: pre-alpha. It boots in QEMU to a desktop with a shell. 240 commits, 2026-06-03 to 2026-11-06, about 60,000 lines of Rust in the kernel workspace (tests included). No real-hardware boot is recorded in this repo.
 
-<img src="docs/images/lock-screen.png" width="400" alt="The Cyber Dusk lock screen in QEMU"/> <img src="docs/images/shell.png" width="400" alt="The shell answering a keystroke-injected 'about'"/>
+<img src="docs/images/demo.gif" width="800" alt="SentinelOS booting in QEMU: Cyber Dusk lock screen, desktop, and shell running about, cpuinfo, mem, and help"/>
 
 ## Works today
 
@@ -23,7 +23,7 @@ Status: pre-alpha. It boots in QEMU to a desktop with a shell. 240 commits, 2026
 
 - Login. The lock screen checks nothing, the right arrow unlocks. The spec is in `docs/specs/2026-10-04-identity-login-design.md`.
 - SentinelFS under the shell. The shell still uses a toy filesystem: one image rewritten whole to the IDE disk, so a crash mid-write loses it. Files on the new tree (FS-2) come next.
-- User mode. Whether untrusted code runs as wasm or in ring 3 is an open decision, written up in `docs/os/STATE.md`.
+- User mode. Whether untrusted code runs as wasm or in ring 3 is an open decision, written up in `docs/os/STATE.md` and [Discussion #69](https://github.com/veetihietasalo/sentinelos/discussions/69).
 - Component delegates, the AMX tier, TCP/UDP, a richer desktop.
 - GPU acceleration and app or game compatibility. [`VISION.md`](VISION.md) says why those are long-horizon.
 - Sentinel Security Center (Tauri app, `sentinel-core`, `provider-macos`): 4 of the 20 designed vectors work, macOS only. The kernel does not use `sentinel-core` yet.
@@ -64,8 +64,12 @@ CI runs fmt, clippy with `-D warnings`, the build, host tests, `make test`, a KV
 - Every CI job needs a time cap. Two `cargo kani` runs sat for 5 h 38 min and 5 h 41 min against GitHub's 6 h default before anyone saw they would never finish. Now each job has a timeout and a workflow checks it.
 - Proofs have a budget. Several Kani harnesses were split to fit solver time and memory (a 333 s MADT harness, a 400 s leaf-packing one). Review rounds also cut proof claims down to what each harness covers.
 - Waiting on hardware hides bugs. A poll-count ATA timeout flaked CI under host load, so waits now use a TSC deadline plus a channel reset. The first VirtualBox boot hung with 2+ vCPUs because spinning APs never exited to the hypervisor and the PIT never fired. QEMU never showed it. APs are parked early now.
-- The `unsafe` core is the part that needs a person. Any change under `hal` waits for my sign-off. Four `ata.rs` items from the latest review are still waiting for it.
+- The `unsafe` core is the part that needs a person. Any change under `hal` waits for my sign-off against `kernel/docs/hal-tcb.md` (including the 4 `ata.rs` / PR #44 items, signed off 2026-12-04).
 - A boot test should assert, not print. `make test` cuts QEMU mid-commit (SIGKILL, `cache=writeback`) and fails unless the recovery boot mounts the previous commit exactly.
+
+## Contributing
+
+See [`CONTRIBUTING.md`](CONTRIBUTING.md) for the local build/test flow, starter issues, `hal` TCB sign-off rules, and CI gates.
 
 ## Built with coding agents
 
@@ -73,4 +77,4 @@ CI runs fmt, clippy with `-D warnings`, the build, host tests, `make test`, a KV
 
 ## License
 
-None yet. All rights reserved until one is added.
+Mozilla Public License 2.0 ([`MPL-2.0`](LICENSE)).

@@ -8,8 +8,8 @@
 //!
 //! `hal` is a pure library of safe primitives: it deliberately does **not**
 //! define `_start` or a `#[panic_handler]`. The boot entry point and panic
-//! handler live in the `kernel` crate, which keeps the dependency edge
-//! one-directional (`kernel` → `hal`) and avoids a cycle.
+//! handler live in the thin `boot` binary crate, which keeps the dependency
+//! edge one-directional (`boot` → `kernel` → `hal`) and avoids a cycle.
 //!
 //! # Modules
 //!
